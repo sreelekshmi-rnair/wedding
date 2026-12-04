@@ -55,6 +55,10 @@ section{position:relative;overflow:hidden}
 .bar nav a{white-space:nowrap}
 .bar nav a:hover,.bar nav a[aria-current]{background-size:100% 1px}
 .bar .btn{min-height:44px;padding-inline:22px}
+.burger{display:none;place-items:center;width:46px;height:46px;margin-right:-10px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.burger svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.burger .x,.burger[aria-expanded=true] .o{display:none}
+.burger[aria-expanded=true] .x{display:block}
 
 /* Hero */
 .hero{background:#eee6d6;min-height:min(calc(100svh - 72px),660px);display:grid;align-items:center}
@@ -139,45 +143,84 @@ cite{display:block;font-style:normal;font-weight:700;color:var(--olive)}
 .end{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:20px;margin-top:16px}
 .end p{max-width:30em;text-wrap:balance}
 
-@media (max-width:1180px){.count .l{width:170px;left:-60px}.hero .a{width:150px;left:-44px;top:-40px}}
-@media (max-width:380px){.logo{display:none}}
-@media (max-width:560px){
-  .names{gap:22px;font-size:min(1.375rem,5.6vw)}
-  .stage{width:94%}
-  .open .card{animation-name:rise-s}
-  @keyframes rise-s{0%{transform:none;z-index:2}50%{transform:translateY(-72%);inset:4% 5%;z-index:2}51%{transform:translateY(-72%);inset:4% 5%;z-index:6}100%{transform:none;inset:-8% -3%;z-index:6}}
+/* Large monitors */
+@media (min-width:1700px){
+  html{font-size:118%}
+  .wrap{width:min(100%,1340px)}
+  .hero{min-height:min(calc(100svh - 72px),820px)}
+  .hero-in{width:min(100%,700px)}
+  .letter{padding-block:136px}
+  .stage{width:min(100%,580px)}
+  .story .wrap{grid-template-columns:420px minmax(0,1fr) 220px}
+  .count .wrap{width:min(100%,1240px)}
+  .clock div{width:132px}
 }
+@media (min-width:2300px){html{font-size:140%}.wrap{width:min(100%,1600px)}.hero{min-height:960px}.hero-in{width:min(100%,840px)}.count .wrap{width:min(100%,1480px)}.clock div{width:156px}}
+
+/* Small laptops */
+@media (max-width:1180px){.count .l{width:170px;left:-60px}.hero .a{width:150px;left:-44px;top:-40px}}
+
+/* Tablets, and phones held sideways */
 @media (max-width:900px){
-  .bar nav{gap:18px}
-  .bar nav a:nth-child(n+3){display:none}
+  .bar{position:relative;z-index:20}
   .bar .wrap{min-height:64px;gap:12px}
-  .hero{display:block;min-height:0}
-  .hero .photo{position:relative;display:block;width:100%;height:74vw;margin-top:-36px;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
-  .hero-in{margin-inline:auto;padding-block:84px 0}
-  .hero .a{width:120px;left:-34px;top:-34px}
+  .bar .btn{margin-left:auto}
+  .burger{display:grid}
+  .bar nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 24px 18px;background:var(--olive-deep);box-shadow:0 16px 24px rgba(20,25,12,.3)}
+  .bar nav.show{display:flex}
+  .bar nav a{min-height:50px;font-size:1.25rem;background:none;border-bottom:1px solid rgba(201,185,143,.25)}
+  .bar nav a:last-child{border-bottom:0}
+  .bar nav a[aria-current]{color:#dcc893}
+  .hero{min-height:440px}
+  .hero-in{width:54%;padding-block:48px}
+  .hero-in>p{text-wrap:balance;max-width:17em}
+  .hint{text-wrap:balance}
+  .hero .photo{width:62%}
+  .hero .a{width:110px;left:-34px;top:-34px}
   .hero .b{width:190px;right:-50px;bottom:-44px}
-  h1{font-size:clamp(2.7rem,15.2vw,6.6rem)}
-  .letter{padding-block:68px 96px}
-  .letter .wrap{grid-template-columns:minmax(0,1fr);gap:88px}
+  h1{font-size:8.2vw}
+  .names{gap:20px;font-size:1.25rem}
+  .letter{padding-block:80px}
+  .letter .wrap{gap:40px}
   .letter .l,.letter .r{display:none}
-  .stage{width:min(88%,480px)}
   .story{padding-block:72px}
+  .story .wrap{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:48px}
+  .arch .fl{left:-12%}
+  .side{display:none}
+  .facts>div{padding-inline:12px}
+  .facts .btn{padding-inline:16px;font-size:1.0625rem}
+  .count{padding-block:80px}
+  .count .wrap{grid-template-columns:minmax(0,1fr)}
+  .count .l,.count .r{width:150px}
+  .clock{justify-content:center}
+}
+
+/* Phones */
+@media (max-width:640px){
+  .hero{display:block;min-height:0}
+  .hero-in{width:100%;margin-inline:auto;padding-block:84px 0}
+  .hero .photo{position:relative;display:block;width:100%;height:74vw;margin-top:-36px;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+  h1{font-size:15.2vw}
+  .names{gap:min(22px,5vw);font-size:min(1.375rem,5.6vw)}
+  .letter{padding-block:68px 88px}
+  .letter .wrap{grid-template-columns:minmax(0,1fr);gap:88px}
+  .stage{width:min(92%,480px)}
   .story .wrap{grid-template-columns:minmax(0,1fr);gap:56px}
   .arch{width:min(78%,330px);margin-inline:auto}
+  .arch .fl{left:-23%}
   .story .txt{display:grid;justify-items:center;text-align:center}
-  .story p.t,blockquote{text-wrap:balance}
-  .hero-in>p{text-wrap:balance}
-  .side{display:none}
+  .story p.t,blockquote,.hint{text-wrap:balance}
   .facts{grid-template-columns:minmax(0,1fr);gap:30px}
   .facts>div+div{border-left:0;border-top:1px solid var(--line);padding-top:32px}
   .count{padding-block:88px 110px}
-  .count .wrap{grid-template-columns:minmax(0,1fr)}
-  .count .l,.count .r{width:150px}
-  .clock{justify-content:center;gap:8px}
-  .clock div{width:min(23.5%,108px)}
-  .clock strong{font-size:clamp(1.7rem,8vw,2.5rem)}
-  .clock span{font-size:clamp(.875rem,3.6vw,1rem)}
+  .clock{gap:min(8px,2vw)}
+  .clock div{width:min(24%,108px)}
+  .clock strong{font-size:clamp(1.5rem,8vw,2.5rem)}
+  .clock span{font-size:clamp(.8125rem,3.6vw,1rem)}
+  .open .card{animation-name:rise-s}
 }
+@keyframes rise-s{0%{transform:none;z-index:2}50%{transform:translateY(-72%);inset:4% 5%;z-index:2}51%{transform:translateY(-72%);inset:4% 5%;z-index:6}100%{transform:none;inset:-8% -3%;z-index:6}}
+@media (max-width:340px){.wrap{padding-inline:16px}.caps{font-size:.875rem;letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.env *{transition:none!important}.open .card{animation-duration:.01s;animation-delay:0s}}
 </style>
 </head>
@@ -185,8 +228,9 @@ cite{display:block;font-style:normal;font-weight:700;color:var(--olive)}
 <header class="bar" id="home">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Jerin and Agnus, home"><svg viewBox="0 0 62 40" aria-hidden="true"><path d="M24 35C4 23 5 8 14 7c5 0 9 4 10 9 1-5 5-9 10-9 9 1 10 16-10 28z"/><path d="M41 32C27 23 28 12 34 11c4 0 6 3 7 6 1-3 4-6 8-6 7 1 7 12-8 21z"/></svg></a>
-    <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="index1.html">Home 1</a><a href="#invitation">Invitation</a><a href="#together">Together</a><a href="#day">The Day</a><a href="#countdown">Countdown</a></nav>
+    <nav aria-label="Main" id="menu"><a href="index.html" aria-current="page">Home</a><a href="index1.html">Home 1</a><a href="#invitation">Invitation</a><a href="#together">Together</a><a href="#day">The Day</a><a href="#countdown">Countdown</a></nav>
     <a class="btn line" href="https://maps.google.com/maps/search/Cee%20Cee%20Plaza%20Auditorium/@9.298355102539062,76.63983154296875,17z?hl=en" target="_blank" rel="noopener">Directions</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M3 7h18M3 12h18M3 17h18"/><path class="x" d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
 </header>
 
@@ -264,7 +308,7 @@ cite{display:block;font-style:normal;font-weight:700;color:var(--olive)}
   <div class="wrap">
     <div class="head"><p class="caps">When and where</p><div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 4 5 8.500 5c2 0 3.500 1.500 3.500 3.500C12 6.500 13.500 5 15.500 5 20 5 22 13 12 20z"/></svg></div><h2 class="script">The Wedding Day</h2></div>
     <div class="facts">
-      <div><h3>Wednesday, 10:30 AM</h3><p>16 December 2026</p></div>
+      <div><h3>Wednesday, <span style="white-space:nowrap">10:30 AM</span></h3><p>16 December 2026</p></div>
       <div><h3>CC Plaza</h3><p>Cee Cee Plaza Auditorium<br>SH 1, Mulakuzha, Chengannur<br>Kerala 689505</p><a class="btn" href="https://maps.google.com/maps/search/Cee%20Cee%20Plaza%20Auditorium/@9.298355102539062,76.63983154296875,17z?hl=en" target="_blank" rel="noopener">Open in Google Maps</a></div>
       <div><h3>Save the date</h3><a class="u" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jerin%20weds%20Agnus&amp;dates=20261216T050000Z/20261216T050000Z&amp;location=Cee%20Cee%20Plaza%20Auditorium%2C%20SH%201%2C%20Mulakuzha%2C%20Chengannur%2C%20Kerala%20689505" target="_blank" rel="noopener">Add to Google Calendar</a><a class="u" href="wedding.ics">Add to iPhone or Outlook</a></div>
     </div>
@@ -305,6 +349,12 @@ function tick(){
   $("s").textContent = s % 60;
 }
 tick(); setInterval(tick, 1000);
+
+// Phone and tablet menu
+function setMenu(open){ $("menu").classList.toggle("show", open); $("burger").setAttribute("aria-expanded", open); }
+$("burger").addEventListener("click", () => setMenu(!$("menu").classList.contains("show")));
+document.addEventListener("click", e => { if (!e.target.closest("#burger")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("menu").classList.contains("show")){ setMenu(false); $("burger").focus(); } });
 
 // Envelope
 function setOpen(open){
